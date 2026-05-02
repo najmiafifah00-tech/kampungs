@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UIN</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    display:flex;
+    min-height:100vh;
+    background: linear-gradient(rgba(125, 181, 183, 0.9), rgba(0,0,0,0.95)),
+    url('https://images.unsplash.com/photo-1507842217343-583bb7270b66');
+    background-size:cover;
+    background-position:center;
+    color:rgb(255, 255, 255);
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:220px;
+    background:#a19c9c;
+    padding:20px;
+    border-right:1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar h2{
+    margin-bottom:20px;
+    color:#000000;
+}
+
+.sidebar button{
+    width:100%;
+    margin:6px 0;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#111111;
+    color:white;
+    cursor:pointer;
+}
+
+/* MAIN */
+.main{
+    flex:1;
+    padding:20px;
+}
+
+/* SEARCH */
+.search{
+    margin-bottom:20px;
+}
+
+.search input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    background:#111111;
+    color:white;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:#0a0a0a;
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.3s;
+    cursor:pointer;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px #38bdf8;
+}
+
+/* COVER */
+.cover{
+    height:200px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    text-align:center;
+    background:linear-gradient(135deg,#000000,#111111);
+}
+
+/* INFO */
+.info{
+    padding:10px;
+    text-align:center;
+}
+
+.info h4{font-size:14px;}
+.info p{font-size:12px;color:#94a3b8;}
+
+/* RATING */
+.rating span{
+    cursor:pointer;
+    font-size:14px;
+}
+
+/* TOGGLE MODE */
+.toggle{
+    position:absolute;
+    top:10px;
+    right:10px;
+    cursor:pointer;
+}
+
+/* LIGHT MODE */
+.light{
+    background:#f1f5f9;
+    color:black;
+}
+.light .card{background:white;}
+.light .sidebar{background:#e2e8f0;color:black;}
+.light input{background:white;color:black;}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>📚 UIN</h2>
+
+<button onclick="filter('all')">Semua</button>
+<button onclick="filter('Fiksi')">Fiksi</button>
+<button onclick="filter('Fantasi')">Fantasi</button>
+<button onclick="filter('Romantis')">Romantis</button>
+
+<hr style="margin:10px 0">
+
+<button onclick="toggleMode()">🌗 Mode</button>
+</div>
+
+<div class="main">
+
+<div class="search">
+<input type="text" placeholder="Cari buku..." onkeyup="search(this.value)">
+</div>
+
+<div class="grid" id="grid">
+
+<div class="card" data-cat="Fiksi">
+<div class="cover">Laskar Pelangi</div>
+<div class="info">
+<h4>Laskar Pelangi</h4>
+<p>Andrea Hirata</p>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+</div>
+</div>
+
+<div class="card" data-cat="Fantasi">
+<div class="cover">Bumi</div>
+<div class="info">
+<h4>Bumi</h4>
+<p>Tere Liye</p>
+<div class="rating">⭐⭐⭐⭐</div>
+</div>
+</div>
+
+<div class="card" data-cat="Romantis">
+<div class="cover">Dilan 1990</div>
+<div class="info">
+<h4>Dilan 1990</h4>
+<p>Pidi Baiq</p>
+<div class="rating">⭐⭐⭐</div>
+</div>
+</div>
+
+<div class="card" data-cat="Fiksi">
+<div class="cover">Negeri 5 Menara</div>
+<div class="info">
+<h4>Negeri 5 Menara</h4>
+<p>Ahmad Fuadi</p>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* SEARCH */
+function search(q){
+    let cards=document.querySelectorAll(".card");
+    cards.forEach(c=>{
+        c.style.display=c.innerText.toLowerCase().includes(q.toLowerCase())?"block":"none";
+    });
+}
+
+/* FILTER */
+function filter(cat){
+    let cards=document.querySelectorAll(".card");
+    cards.forEach(c=>{
+        c.style.display=(cat==="all"||c.dataset.cat===cat)?"block":"none";
+    });
+}
+
+/* MODE */
+function toggleMode(){
+    document.body.classList.toggle("light");
+}
+
+/* RATING INTERAKTIF */
+document.querySelectorAll(".rating").forEach(r=>{
+    r.addEventListener("click",()=>{
+        r.innerText="⭐⭐⭐⭐⭐";
+    });
+});
+
+</script>
+
+</body>
+</html>
